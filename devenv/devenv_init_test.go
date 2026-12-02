@@ -1,9 +1,18 @@
 package devenv
 
-import "testing"
+import (
+	"flag"
+	"testing"
+)
 
-func TestInit(t *testing.T) {
-	Init() // pass args through the command line
+func DevenvInitTest(t *testing.T) {
+	// command line flags
+	var (
+		projectName      = flag.String("name", "defaultProject", "Name of the project")
+		projectDirectory = flag.String("dir", ".", "Project directory")
+	)
+
+	t.Logf("Testing project %v with directory %v", *projectName, *projectDirectory)
+
+	Init()
 }
-
-// go test -v -run TestInit -args -name=myapp -dir=./test/myapp

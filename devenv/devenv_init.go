@@ -15,7 +15,7 @@ var (
 	projectDirectory = flag.String("dir", "", "Directory of the project")
 )
 
-func Init() {
+func Init() bool {
 	// parse the flags if they haven't been parsed
 	if !flag.Parsed() {
 		flag.Parse()
@@ -24,6 +24,7 @@ func Init() {
 	// check if the parsed inputs are empty
 	if *projectName == "" || *projectDirectory == "" {
 		log.Fatalf("Usage: -%s -name=<project_name> -dir=<project_directory>", os.Args[0])
+		return false
 	}
 
 	fmt.Println("Initlialising project development environment...")
@@ -34,6 +35,7 @@ func Init() {
 	pwd, pwdErr := os.Getwd()
 	if pwdErr != nil {
 		log.Fatal(pwdErr)
+		return false
 	}
 
 	// initialise project directory
@@ -45,6 +47,7 @@ func Init() {
 
 	if projectDirErr != nil {
 		log.Fatalf("Failed to create directory: %v", projectDirErr)
+		return false
 	}
 
 	fmt.Printf("%v present/created", projectDirectory)
@@ -56,6 +59,7 @@ func Init() {
 	cdCheckOutput, cdCheckErr := cdCmd.CombinedOutput()
 	if cdCheckErr != nil {
 		log.Fatalf("cd command failed: %v\nOutput: %s", cdCheckErr, cdCheckOutput)
+		return false
 	} else {
 		fmt.Printf("Changed directory to %v", projectDirectory)
 		// CHECK PWD HERE AND CONFIRM IF DIR WAS CHANGED
@@ -68,6 +72,7 @@ func Init() {
 	gitCheckOutput, gitCheckError := gitCheckCmd.CombinedOutput()
 	if gitCheckError != nil {
 		log.Fatalf("Command failed: %v\nOutput: %s", gitCheckError, gitCheckOutput)
+		return false
 	} else {
 		// if you enter this block, it means git is present in the system
 		// here, programmatically create a new project directory in the name
@@ -76,4 +81,7 @@ func Init() {
 		// initial commit
 		fmt.Printf("Output: %s", gitCheckOutput)
 	}
+
+	// test passed
+	return true
 }
