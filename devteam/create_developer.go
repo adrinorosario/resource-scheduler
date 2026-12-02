@@ -7,7 +7,7 @@ import (
 )
 
 // list of approved domains of expertise for a developer
-var ApprovedDomainsOfExpertise = []string{
+var ExpertiseDomains = []string{
 	"Backend",
 	"Frontend",
 	"Mobile",
@@ -29,8 +29,8 @@ func createDeveloper() {
 	fmt.Println("Create a new developer profile")
 
 	var id, level int
-	var name, skills, interests, domainExpertise string
-	var domainCaputure int
+	var name, skills, domainExpertise, interests string
+	var domainChoice int
 
 	id = rand.IntN(100000000)
 
@@ -41,22 +41,22 @@ func createDeveloper() {
 	fmt.Scan(&level)
 
 	fmt.Println("Select domain of expertise from the following list: ")
-	for idx, val := range ApprovedDomainsOfExpertise {
+	for idx, val := range ExpertiseDomains {
 		fmt.Printf("%d:\t%d", idx+1, val)
 	}
 
 	for {
 		fmt.Printf("Enter the correct number: ")
-		fmt.Scan(&domainCaputure)
+		fmt.Scan(&domainChoice)
 
-		if domainCaputure > len(ApprovedDomainsOfExpertise) {
+		if domainChoice > len(ExpertiseDomains) {
 			fmt.Println("Wrong choice. Try again...")
 			continue
 		}
 		break
 	}
 
-	domainExpertise = ApprovedDomainsOfExpertise[domainCaputure-1]
+	domainExpertise = ExpertiseDomains[domainChoice-1]
 
 	fmt.Println("Enter the skillset (languages, frameworks, tools) separated by space: ")
 	fmt.Scan(&skills)
@@ -65,9 +65,8 @@ func createDeveloper() {
 	fmt.Scan(&interests)
 
 	skillset := strings.Fields(skills)
-	interestsList := strings.Fields(interests)
 
-	var developer Developer = Developer{id, name, level, domainExpertise, interestsList, skillset}
+	var developer Developer = Developer{id, name, level, domainExpertise, strings.Fields(interests), skillset}
 
 	// append to global list of org's developers
 	OrgDevelopers = append(OrgDevelopers, developer)
