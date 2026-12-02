@@ -1,8 +1,12 @@
 package devteam
 
 import (
+	"bufio"
 	"fmt"
+	"log"
 	"math/rand/v2"
+	"os"
+	"strconv"
 	"strings"
 )
 
@@ -25,31 +29,43 @@ type Developer struct {
 	SkillSet        []string
 }
 
-func createDeveloper() {
+func createDeveloper() Developer {
+	// initialise scanner object
+	scanner := bufio.NewScanner(os.Stdin)
+
 	fmt.Println("Create a new developer profile")
 
 	var id, level int
-	var name, skills, domainExpertise, interests string
-	var domainChoice int
+	var name, domainExpertise string
 
 	id = rand.IntN(100000000)
 
 	fmt.Printf("Enter developer name: ")
-	fmt.Scan(&name)
+	scanner.Scan()
+	name = scanner.Text()
 
 	fmt.Println("Enter engineering level (integer): ")
-	fmt.Scan(&level)
-
-	fmt.Println("Select domain of expertise from the following list: ")
-	for idx, val := range ExpertiseDomains {
-		fmt.Printf("%d:\t%d", idx+1, val)
+	scanner.Scan()
+	level, err := strconv.Atoi(scanner.Text())
+	if err != nil {
+		log.Fatalf("Wrong input for engineering level: %v", err)
 	}
 
+	for idx, val := range ExpertiseDomains {
+		fmt.Printf("%d:\t%s", idx+1, val)
+	}
+
+	var domainChoice int
 	for {
 		fmt.Printf("Enter the correct number: ")
-		fmt.Scan(&domainChoice)
+		scanner.Scan()
+		domainChoice, err = strconv.Atoi(scanner.Text())
+		if err != nil {
+			log.Fatalf("Wrong input for domain choice. Try again")
+			continue
+		}
 
-		if domainChoice > len(ExpertiseDomains) {
+		if domainChoice < 1 || domainChoice > len(ExpertiseDomains) {
 			fmt.Println("Wrong choice. Try again...")
 			continue
 		}
@@ -59,15 +75,22 @@ func createDeveloper() {
 	domainExpertise = ExpertiseDomains[domainChoice-1]
 
 	fmt.Println("Enter the skillset (languages, frameworks, tools) separated by space: ")
-	fmt.Scan(&skills)
+	scanner.Scan()
+	skillset := strings.Fields(scanner.Text())
 
 	fmt.Println("What are your other interests (can be technical and non-technical): ")
-	fmt.Scan(&interests)
+	scanner.Scan()
+	interests := strings.Fields(scanner.Text())
 
-	skillset := strings.Fields(skills)
-
-	var developer Developer = Developer{id, name, level, domainExpertise, strings.Fields(interests), skillset}
+	var developer Developer = Developer{id, name, level, domainExpertise, interests, skillset}
 
 	// append to global list of org's developers
 	OrgDevelopers = append(OrgDevelopers, developer)
+
+	return developer
+}
+
+// init function for testing
+func Init() {
+
 }
