@@ -14,7 +14,7 @@ const (
 )
 
 // project status slice for iteration
-var AllProjectStatus = []string{
+var Status = []string{
 	"Initiating", "Planning", "Executing", "Closing",
 }
 
@@ -35,7 +35,7 @@ const (
 )
 
 // project types slice for iteration
-var AllProjectTypes = []string{
+var ProjectTypes = []string{
 	"Feature",
 	"Product",
 	"Infrastructure",

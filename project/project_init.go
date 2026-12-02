@@ -13,7 +13,7 @@ func createProject() {
 	fmt.Println(strings.Repeat("=", 40))
 
 	// record project init inputs
-	var projectName, projectType, progressStatus string
+	var projectName, projectType, status string
 	var teamSize, projectId int
 	var devTeam []devteam.Developer
 
@@ -24,7 +24,7 @@ func createProject() {
 
 	projectType = recordProjectType()
 	teamSize = devTeamSize()
-	progressStatus = "Initiating"
+	status = "Initiating"
 
 	// choose dev team for the project
 	devTeam = composeDevTeam(teamSize) // pass max size for the team
@@ -33,7 +33,7 @@ func createProject() {
 		ProjectID:      projectId,
 		ProjectName:    projectName,
 		ProjectType:    ProjectType(projectType),
-		ProgressStatus: ProjectStatus(progressStatus),
+		ProgressStatus: ProjectStatus(status),
 		TeamSize:       teamSize,
 		DeveloperTeam:  devTeam,
 	}
@@ -46,7 +46,7 @@ func recordProjectType() string {
 	for {
 		fmt.Println("Choose the project type from the following (input the correct number):")
 
-		for idx, projType := range AllProjectTypes {
+		for idx, projType := range ProjectTypes {
 			fmt.Printf("%d:\t%d", idx+1, projType)
 		}
 
@@ -54,12 +54,12 @@ func recordProjectType() string {
 		fmt.Printf("Enter project type: ")
 		fmt.Scan(&projTypeOption)
 
-		if projTypeOption <= 0 || projTypeOption > len(AllProjectTypes) {
+		if projTypeOption <= 0 || projTypeOption > len(ProjectTypes) {
 			fmt.Print("Invalid choice. Select the correct option...")
 			continue
 		}
 
-		var selectedProjectType string = AllProjectTypes[projTypeOption-1]
+		var selectedProjectType string = ProjectTypes[projTypeOption-1]
 
 		return selectedProjectType
 	}
