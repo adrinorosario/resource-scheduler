@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-var ValidApplicationIdes = []string{
+var ValidIdes = []string{
 	"VS Code",
 	"BlueJ",
 	"IntelliJ",
@@ -19,7 +19,7 @@ var ValidApplicationIdes = []string{
 	"Terminal",
 }
 
-var IdeTaskMapped = map[string][]string{
+var IdeTask = map[string][]string{
 	"Application development":        {"VS Code", "BlueJ", "IntelliJ", "Pycharm", "Android Studio", "XCode"},
 	"Machine learning modelling":     {"VS Code", "Pycharm", "Jupyter Notebook", "Google Colab local runtime"},
 	"Data analysis":                  {"Pycharm", "Jupyter Notebook", "Google Colab local runtime", "VS Code"},
@@ -29,7 +29,7 @@ var IdeTaskMapped = map[string][]string{
 	"Mobile application development": {"XCode", "Android Studio"},
 }
 
-func ValidateIDEChoice(taskName string, ideName string) bool {
+func ValidateIDE(taskName string, ideName string) bool {
 	if strings.EqualFold(taskName, "Mobile application development") {
 		fmt.Println("Enter the platform you are developing for (iOS or Android):")
 
@@ -37,11 +37,11 @@ func ValidateIDEChoice(taskName string, ideName string) bool {
 		_, err := fmt.Scan(&platform)
 
 		if err != nil {
-			return verifyTargetMobilePlatform(ideName, platform)
+			return verifyMobilePlatform(ideName, platform)
 		} else {
 			return false
 		}
-	} else if slices.Contains(IdeTaskMapped[taskName], ideName) {
+	} else if slices.Contains(IdeTask[taskName], ideName) {
 		return true
 	} else {
 		return false

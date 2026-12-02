@@ -37,27 +37,27 @@ func Init() {
 	}
 
 	// initialise project directory
-	projectInitDirectory := filepath.Join(pwd, *projectDirectory)
+	projectDirectory := filepath.Join(pwd, *projectDirectory)
 
 	// creates the directory if it does not exist
 	// 0755 gives read/write/execute to owner, and read/execute to group/others
-	projectDirErr := os.Mkdir(projectInitDirectory, 0755)
+	projectDirErr := os.Mkdir(projectDirectory, 0755)
 
 	if projectDirErr != nil {
 		log.Fatalf("Failed to create directory: %v", projectDirErr)
 	}
 
-	fmt.Printf("%v present/created", projectInitDirectory)
+	fmt.Printf("%v present/created", projectDirectory)
 
 	// cd into the project directory
-	changeDirToProjectDirCmd := exec.Command("cd", projectInitDirectory)
+	cdCmd := exec.Command("cd", projectDirectory)
 
 	// execute cd command and check for error
-	cdCheckOutput, cdCheckErr := changeDirToProjectDirCmd.CombinedOutput()
+	cdCheckOutput, cdCheckErr := cdCmd.CombinedOutput()
 	if cdCheckErr != nil {
 		log.Fatalf("cd command failed: %v\nOutput: %s", cdCheckErr, cdCheckOutput)
 	} else {
-		fmt.Printf("Changed directory to %v", projectInitDirectory)
+		fmt.Printf("Changed directory to %v", projectDirectory)
 		// CHECK PWD HERE AND CONFIRM IF DIR WAS CHANGED
 	}
 

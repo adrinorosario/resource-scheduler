@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-func verifyTargetMobilePlatform(ideName string, platformName string) bool {
+func verifyMobilePlatform(ideName string, platformName string) bool {
 	switch platformName {
 	case "iOS":
 		if strings.EqualFold(ideName, "Xcode") {
