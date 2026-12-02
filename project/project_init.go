@@ -1,13 +1,19 @@
 package project
 
 import (
+	"bufio"
 	"fmt"
+	"log"
 	"math/rand/v2"
+	"os"
 	"resource_scheduling/devteam"
+	"strconv"
 	"strings"
 )
 
-func createProject() {
+func createProject() ProjectSettings {
+	scanner := bufio.NewScanner(os.Stdin)
+
 	fmt.Println(strings.Repeat("=", 40))
 	fmt.Println("Initialise new project")
 	fmt.Println(strings.Repeat("=", 40))
@@ -20,14 +26,15 @@ func createProject() {
 	projectId = rand.IntN(100000000)
 
 	fmt.Printf("Enter project name: ")
-	fmt.Scan(&projectName)
+	scanner.Scan()
+	projectName = scanner.Text()
 
-	projectType = recordProjectType()
-	teamSize = devTeamSize()
+	projectType = recordProjectType(scanner)
+	teamSize = devTeamSize(scanner)
 	status = "Initiating"
 
 	// choose dev team for the project
-	devTeam = composeDevTeam(teamSize) // pass max size for the team
+	// devTeam = composeDevTeam(teamSize) // pass max size for the team
 
 	var project = ProjectSettings{
 		ProjectID:      projectId,
@@ -39,20 +46,27 @@ func createProject() {
 	}
 
 	Projects = append(Projects, project)
+
+	return project
 }
 
-func recordProjectType() string {
+func recordProjectType(scanner *bufio.Scanner) string {
 
 	for {
 		fmt.Println("Choose the project type from the following (input the correct number):")
 
 		for idx, projType := range ProjectTypes {
-			fmt.Printf("%d:\t%d", idx+1, projType)
+			fmt.Printf("%d:\t%v", idx+1, projType)
 		}
 
 		var projTypeOption int
 		fmt.Printf("Enter project type: ")
-		fmt.Scan(&projTypeOption)
+		scanner.Scan()
+		projTypeOption, err := strconv.Atoi(scanner.Text())
+		if err != nil {
+			log.Fatalf("Invalid input type. Try again")
+			continue
+		}
 
 		if projTypeOption <= 0 || projTypeOption > len(ProjectTypes) {
 			fmt.Print("Invalid choice. Select the correct option...")
@@ -66,12 +80,18 @@ func recordProjectType() string {
 
 }
 
-func devTeamSize() int {
-	fmt.Println("Required team size: ")
-	var teamSize int
-	fmt.Scan(&teamSize)
+func devTeamSize(scanner *bufio.Scanner) int {
 
 	for {
+		fmt.Println("Enter required team size: ")
+		var teamSize int
+		scanner.Scan()
+		teamSize, err := strconv.Atoi(scanner.Text())
+		if err != nil {
+			log.Fatal("Wrong input type. Try again")
+			continue
+		}
+
 		if teamSize <= 2 {
 			fmt.Println("You need at least 2 people in a team...")
 			continue

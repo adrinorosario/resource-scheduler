@@ -89,8 +89,3 @@ func createDeveloper() Developer {
 
 	return developer
 }
-
-// init function for testing
-func Init() {
-
-}
